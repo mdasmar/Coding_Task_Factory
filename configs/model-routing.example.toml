@@ -1,0 +1,27 @@
+# Set TASK_FACTORY_MODEL_ROUTING_FILE to this file (or a local copy).
+# Inherit the provider, endpoint and credential from the normal model configuration.
+# Set the real deployment aliases with TASK_FACTORY_PROFILE_<NAME>_MODEL.
+[model_profiles.economy]
+model = "gpt-5-mini"
+reasoning_effort = "medium"
+
+[model_profiles.strong]
+model = "gpt-6.2-sol"
+reasoning_effort = "medium"
+max_prompt_chars = 36000
+
+[model_profiles.solution]
+model = "gpt-6.2-sol"
+reasoning_effort = "high"
+max_prompt_chars = 36000
+
+[model_routes]
+"feature_generation.proposal" = "strong"
+feature_review = "strong"
+requirement_generation = "strong"
+test_generation = "strong"
+test_quality_review = "strong"
+test_coverage_repair = { primary = "economy", on_invalid_output = "strong" }
+test_repair = "strong"
+solution_generation = "solution"
+solution_repair = "solution"

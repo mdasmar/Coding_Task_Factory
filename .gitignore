@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+!.env.example
+/repositories/
+/workspace/
+venv/
+.envrc
+.aws/
+*.pem
+*.key
+/outputs/tasks/
+/archive/
+/reports/local/
+
+# Standalone release generated content
+/sample_tasks/
+/validation/
